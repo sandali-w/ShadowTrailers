@@ -1,19 +1,22 @@
-﻿body { margin: 0; font-family: Arial, sans-serif; background: #0b0b1a; color: #e8e8ff; }
-#arcade { max-width: 420px; margin: 0 auto; padding: 16px; text-align: center; }
-h1 { color: #39ff14; text-shadow: 0 0 8px #39ff14; }
+﻿/* arcade.css - arcade-only styles.
+   Colors, fonts, buttons and inputs come from style.css (the team's theme variables). */
 .hidden { display: none; }
-.bar { background: #1a1a33; padding: 8px; border-radius: 8px; }
-input { width: 100%; box-sizing: border-box; padding: 12px; margin: 6px 0; font-size: 18px;
-        border-radius: 8px; border: 2px solid #39ff14; background: #11112a; color: #fff; text-align: center; }
-button { width: 100%; padding: 12px; margin: 6px 0; font-size: 18px; border: 0; border-radius: 8px;
-         background: #39ff14; color: #000; font-weight: bold; cursor: pointer; }
-button:disabled { background: #333; color: #888; cursor: not-allowed; }
-button.link { background: transparent; color: #8888ff; font-weight: normal; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.card { min-height: 90px; margin: 0; }
-.card small { display: block; margin-top: 4px; font-weight: normal; }
-.hint { font-size: 22px; color: #ffd700; min-height: 28px; }
-.error { color: #ff5c5c; min-height: 20px; }
-.trophy { font-size: 80px; }
+#arcade { text-align: center; }
+
+.bar { background: var(--panel); border: 1px solid var(--accent); border-radius: 14px; padding: 10px; margin: 12px 0; }
+.bar b { color: var(--glow); }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.card { min-height: 90px; margin: 0; background: var(--panel); }
+.card small { display: block; margin-top: 4px; font-weight: 500; opacity: 0.8; }
+
+#a-login, #g-submit, #r-again { background: var(--accent); }
+button.link { border-color: transparent; color: var(--glow); }
+
+#g-guess { text-align: center; font-size: 1.4rem; }
+.hint { font-size: 1.3rem; color: var(--glow); min-height: 1.6em; }
+.error { min-height: 1.4em; }
+
+.trophy { font-size: 80px; text-shadow: 0 0 18px var(--accent); }
 ul { list-style: none; padding: 0; }
 li { padding: 4px 0; }
