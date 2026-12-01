@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeonQuest Arcade</title>
+  <link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+  <main id="arcade">
+
+    <!-- Test sign-in only. The real sign-in screen is Member 1's. -->
+    <section id="screen-login" class="screen">
+      <h1>NeonQuest Arcade</h1>
+      <input id="a-username" placeholder="Explorer name">
+      <input id="a-password" type="password" placeholder="Password">
+      <button id="a-login">Sign in</button>
+      <p id="a-error" class="error"></p>
+    </section>
+
+    <!-- Screen 7: Arcade hub -->
+    <section id="screen-hub" class="screen hidden">
+      <h1>Arcade</h1>
+      <p class="bar">Explorer: <b id="hub-name"></b> | Coins: <b id="hub-coins">0</b></p>
+      <div class="cards">
+        <button class="card" id="card-number">Number Guesser<small>Play</small></button>
+        <button class="card" disabled>Word Heist<small>Coming soon</small></button>
+        <button class="card" disabled>Memory Flip<small>Coming soon</small></button>
+        <button class="card" disabled>Math Blitz<small>Coming soon</small></button>
+      </div>
+      <button id="btn-store" disabled>Store (coming soon)</button>
+    </section>
+
+    <!-- Screen 8: Number Guesser -->
+    <section id="screen-game" class="screen hidden">
+      <h1>Number Guesser</h1>
+      <p class="bar">Level <b id="g-level"></b> | Streak <b id="g-streak"></b></p>
+      <p id="g-info"></p>
+      <p>Tries left: <b id="g-tries"></b></p>
+      <p id="g-hint" class="hint"></p>
+      <input id="g-guess" type="number" inputmode="numeric">
+      <button id="g-submit">Guess</button>
+      <p id="g-error" class="error"></p>
+      <button id="g-quit" class="link">Back to arcade</button>
+    </section>
+
+    <!-- Screen 9: Result -->
+    <section id="screen-result" class="screen hidden">
+      <div id="r-trophy" class="trophy"></div>
+      <h1 id="r-title"></h1>
+      <ul id="r-lines"></ul>
+      <p class="bar">Total coins: <b id="r-coins"></b></p>
+      <button id="r-again"></button>
+      <button id="r-back" class="link">Back to arcade</button>
+    </section>
+
+  </main>
+  <script src="arcade.js"></script>
+</body>
+</html>

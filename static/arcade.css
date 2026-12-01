@@ -1,0 +1,19 @@
+﻿body { margin: 0; font-family: Arial, sans-serif; background: #0b0b1a; color: #e8e8ff; }
+#arcade { max-width: 420px; margin: 0 auto; padding: 16px; text-align: center; }
+h1 { color: #39ff14; text-shadow: 0 0 8px #39ff14; }
+.hidden { display: none; }
+.bar { background: #1a1a33; padding: 8px; border-radius: 8px; }
+input { width: 100%; box-sizing: border-box; padding: 12px; margin: 6px 0; font-size: 18px;
+        border-radius: 8px; border: 2px solid #39ff14; background: #11112a; color: #fff; text-align: center; }
+button { width: 100%; padding: 12px; margin: 6px 0; font-size: 18px; border: 0; border-radius: 8px;
+         background: #39ff14; color: #000; font-weight: bold; cursor: pointer; }
+button:disabled { background: #333; color: #888; cursor: not-allowed; }
+button.link { background: transparent; color: #8888ff; font-weight: normal; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.card { min-height: 90px; margin: 0; }
+.card small { display: block; margin-top: 4px; font-weight: normal; }
+.hint { font-size: 22px; color: #ffd700; min-height: 28px; }
+.error { color: #ff5c5c; min-height: 20px; }
+.trophy { font-size: 80px; }
+ul { list-style: none; padding: 0; }
+li { padding: 4px 0; }
