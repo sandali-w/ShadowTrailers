@@ -1,1 +1,12 @@
-{}
+{
+    "sandali_test": {
+        "password": "scrypt:32768:8:1$xquTg9q9vQaHSVBC$2bca68407aa7950bb484779ec5a4926f13b0fba48ea193c2f40d5bfd3b6065ddc36919cfe54c2b4635e38185219956b671c57d767be8bafd43cdd182e0ca9de3",
+        "coins": 0,
+        "score": 0,
+        "inventory": [],
+        "relics": [],
+        "clues": [],
+        "theme": "neon",
+        "active": null
+    }
+}
