@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON QUEST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="neon">
+
+<!-- ================= START (logo + play) ================= -->
+<section id="startScreen" class="screen start-screen">
+    <img class="logo logo-big" src="/images/logo.png" alt="NEON QUEST logo">
+    <button class="play-btn" onclick="startGame()">PLAY</button>
+</section>
+
+<!-- ================= LOGIN ================= -->
+<section id="loginScreen" class="screen hidden">
+    <div class="game-logo">
+        <img class="logo" src="/images/logo.png" alt="NEON QUEST logo">
+    </div>
+    <h1>WELCOME!</h1>
+    <p>Beyond The Unknown</p>
+
+    <input type="text" id="username" placeholder="Enter username">
+    <input type="password" id="password" placeholder="Enter password (6+ characters)">
+
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Register</button>
+
+    <p id="message" class="status-message"></p>
+</section>
+
+<!-- ================= MAIN MENU ================= -->
+<section id="mainMenu" class="screen hidden">
+    <img class="logo logo-small" src="/images/logo.png" alt="NEON QUEST">
+
+    <div class="player-info">
+        <img class="avatar" src="/images/avatar.png" alt="Your avatar">
+        <h2 id="playerName">Player</h2>
+        <div id="gearList" class="gear-list"></div>
+        <p>Coins: <b class="coin-display">0</b></p>
+        <p>Relics: <b id="relicCount">0</b> / 3</p>
+        <div class="progress-bar"><div id="relicProgress" class="progress-fill"></div></div>
+    </div>
+
+    <p>Explore mysterious places, collect 3 relics and unlock the Arcade.</p>
+
+    <div class="menu-buttons">
+        <button onclick="showScreen('locationScreen')">Start Adventure</button>
+        <button onclick="showScreen('clueBookScreen')">Clue Book</button>
+        <button id="arcadeBtn" onclick="openHub()" disabled>Arcade (Locked)</button>
+        <button onclick="showScreen('storeScreen')">Store</button>
+        <button class="back-btn" onclick="logout()">Logout</button>
+    </div>
+</section>
+
+<!-- ================= ADVENTURE MAP ================= -->
+<section id="locationScreen" class="screen wide hidden">
+    <h1>ADVENTURE MAP</h1>
+
+    <h2>Step 1: Search the Town</h2>
+    <p>Tap a place to collect a clue.</p>
+    <div class="map-grid">
+        <button class="map-card" id="town-library" onclick="collectClue('library')">
+            <img src="/images/library.jpg" alt="Library">
+            <span class="map-label">Library</span><span class="map-badge"></span>
+        </button>
+        <button class="map-card" id="town-market" onclick="collectClue('market')">
+            <img src="/images/market.jpg" alt="Market">
+            <span class="map-label">Market</span><span class="map-badge"></span>
+        </button>
+        <button class="map-card" id="town-cafe" onclick="collectClue('cafe')">
+            <img src="/images/cafe.jpg" alt="Cafe">
+            <span class="map-label">Cafe</span><span class="map-badge"></span>
+        </button>
+        <button class="map-card" id="town-beach" onclick="collectClue('beach')">
+            <img src="/images/beach.jpg" alt="Beach">
+            <span class="map-label">Beach</span><span class="map-badge"></span>
+        </button>
+    </div>
+
+    <p id="clueMessage" class="status-message"></p>
+
+    <h2>Step 2: Enter a Location</h2>
+    <p>You need a clue to solve a location's riddle.</p>
+    <div class="map-grid">
+        <button class="map-card" id="loc-jungle" onclick="openRiddle('jungle')">
+            <img src="/images/jungle.jpg" alt="Jungle">
+            <span class="map-label">Jungle</span><span class="map-badge"></span>
+        </button>
+        <button class="map-card" id="loc-temple" onclick="openRiddle('temple')">
+            <img src="/images/temple.jpg" alt="Temple">
+            <span class="map-label">Temple</span><span class="map-badge"></span>
+        </button>
+        <button class="map-card" id="loc-cave" onclick="openRiddle('cave')">
+            <img src="/images/cave.jpg" alt="Cave">
+            <span class="map-label">Cave</span><span class="map-badge"></span>
+        </button>
+        <button class="map-card" id="loc-beach" onclick="openRiddle('beach')">
+            <img src="/images/beach.jpg" alt="Beach">
+            <span class="map-label">Beach</span><span class="map-badge"></span>
+        </button>
+    </div>
+
+    <p id="locationMessage" class="status-message"></p>
+
+    <button class="back-btn" onclick="showScreen('mainMenu')">Back</button>
+</section>
+
+<!-- ================= RIDDLE ================= -->
+<section id="riddleScreen" class="screen hidden">
+    <img id="riddleImage" class="riddle-image" src="" alt="">
+    <h1 id="riddleLocation">Location</h1>
+    <h2 id="riddleRelic">Relic</h2>
+
+    <p id="riddleQuestion" class="riddle-question"></p>
+    <div id="optionsContainer" class="menu-buttons"></div>
+    <p id="riddleMessage" class="status-message"></p>
+
+    <div class="menu-buttons">
+        <button id="nextRiddleBtn" class="hidden" onclick="openRiddle(currentLocation)">Try Another Riddle</button>
+        <button onclick="showScreen('clueBookScreen')">Open Clue Book</button>
+        <button class="back-btn" onclick="showScreen('locationScreen')">Back to Adventure</button>
+    </div>
+</section>
+
+<!-- ================= CLUE BOOK ================= -->
+<section id="clueBookScreen" class="screen hidden">
+    <img class="game-banner clue-banner" src="/images/library.jpg" alt="Clue Book">
+    <h1>CLUE BOOK</h1>
+    <p>Clues collected: <b id="clueCount">0</b></p>
+    <ul id="clueList" class="clue-list"></ul>
+    <button class="back-btn" onclick="showScreen('mainMenu')">Back</button>
+</section>
+
+<!-- ================= ARCADE UNLOCKED ================= -->
+<section id="unlockScreen" class="screen hidden">
+    <img class="badge-big" src="/images/eco-badge.png" alt="Eco badge">
+    <h1>ARCADE UNLOCKED!</h1>
+    <p>You collected 3 relics and completed the adventure.</p>
+    <ul id="relicList" class="clue-list"></ul>
+    <button onclick="openHub()">Enter the Arcade</button>
+    <button class="back-btn" onclick="showScreen('mainMenu')">Back to menu</button>
+</section>
+
+<!-- ================= ARCADE HUB ================= -->
+<section id="hubScreen" class="screen wide hidden">
+    <h1>ARCADE</h1>
+    <p class="bar">Explorer: <b class="player-label"></b> | Coins: <b class="coin-display">0</b></p>
+    <div class="cards game-cards">
+        <button class="card game-card" id="card-number"><img src="/images/number-guesser.jpg" alt="Number Guesser - 5 levels, win streaks"></button>
+        <button class="card game-card" id="card-word"><img src="/images/word-heist.jpg" alt="Word Heist - Unscramble the eco word"></button>
+        <button class="card game-card" id="card-memory"><img src="/images/memory-flip.jpg" alt="Memory Flip - Match all 8 pairs"></button>
+        <button class="card game-card" id="card-math"><img src="/images/math-blitz.jpg" alt="Math Blitz - Solve it in 3 tries"></button>
+    </div>
+    <button onclick="showScreen('storeScreen')">Store</button>
+    <button class="back-btn" onclick="showScreen('mainMenu')">Back to menu</button>
+</section>
+
+<!-- ================= NUMBER GUESSER ================= -->
+<section id="numberScreen" class="screen hidden">
+    <img class="game-banner" src="/images/number-guesser.jpg" alt="Number Guesser">
+    <p class="bar">Level <b id="g-level"></b> | Streak <b id="g-streak"></b></p>
+    <p id="g-info"></p>
+    <p>Tries left: <b id="g-tries"></b></p>
+    <p id="g-hint" class="hint"></p>
+    <input id="g-guess" type="number" inputmode="numeric">
+    <button id="g-submit">Guess</button>
+    <p id="g-error" class="error"></p>
+    <button id="g-quit" class="back-btn">Back to arcade</button>
+</section>
+
+<!-- ================= WORD HEIST / MATH BLITZ ================= -->
+<section id="promptScreen" class="screen hidden">
+    <img id="p-banner" class="game-banner" src="" alt="">
+    <h1 id="p-title" class="sr-only"></h1>
+    <p>Tries left: <b id="p-tries"></b></p>
+    <p id="p-prompt" class="riddle-question"></p>
+    <p id="p-hint" class="hint"></p>
+    <input id="p-guess" type="text" autocomplete="off">
+    <button id="p-submit">Submit</button>
+    <p id="p-error" class="error"></p>
+    <button id="p-quit" class="back-btn">Back to arcade</button>
+</section>
+
+<!-- ================= MEMORY FLIP ================= -->
+<section id="memoryScreen" class="screen hidden">
+    <img class="game-banner" src="/images/memory-flip.jpg" alt="Memory Flip">
+    <p>Pairs found: <b id="m-pairs">0</b> / 8</p>
+    <div id="m-grid" class="mem-grid"></div>
+    <p id="m-error" class="error"></p>
+    <button id="m-quit" class="back-btn">Back to arcade</button>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="resultScreen" class="screen hidden">
+    <div id="r-trophy" class="trophy"></div>
+    <h1 id="r-title"></h1>
+    <ul id="r-lines"></ul>
+    <p class="bar">Total coins: <b id="r-coins"></b></p>
+    <button id="r-again"></button>
+    <button id="r-back" class="back-btn">Back to arcade</button>
+</section>
+
+<!-- ================= STORE ================= -->
+<section id="storeScreen" class="screen wide hidden">
+    <h1>STORE</h1>
+    <p class="bar">Your coins: <b class="coin-display">0</b></p>
+
+    <h2>Clothes</h2>
+    <div id="storeClothes" class="store-grid"></div>
+
+    <h2>Themes</h2>
+    <div id="storeThemes" class="store-grid"></div>
+
+    <p id="storeMessage" class="status-message"></p>
+    <button class="back-btn" onclick="showScreen('mainMenu')">Back</button>
+</section>
+
+<script src="/adventure.js"></script>
+<script src="/arcade.js"></script>
+<script src="/store.js"></script>
+
+</body>
+</html>
